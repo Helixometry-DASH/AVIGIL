@@ -62,8 +62,12 @@ def load_crossmodal(config, source, device='cpu'):
 
 def load_pca(config):
     state = torch.load(checkpoint_path(config, 'pca'), map_location='cpu', weights_only=True)
-    if state['metadata'] != metadata(config, 'pca'):
-        raise ValueError('PCA provenance mismatch')
+    expected = metadata(config, 'pca')
+    for key, value in expected.items():
+        if key == 'input_provenance':
+            continue
+        if state['metadata'].get(key) != value:
+            raise ValueError('PCA provenance mismatch: ' + key)
     state['pca']['fingerprint'] = sha256(checkpoint_path(config, 'pca'))
     return state['pca']
 

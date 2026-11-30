@@ -1,0 +1,139 @@
+{
+  "canonical": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 4.694913744225928,
+      "0.75": 1.247161082323538,
+      "0.95": 0.023513338638626095
+    },
+    "ar_pct": {
+      "10": 5.2074043347505965,
+      "20": 5.228663279062532,
+      "50": 5.228663279062532,
+      "100": 5.228663279062532
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 12.37166856787307,
+      "0.75": 3.754018458985793,
+      "0.95": 0.41480866950119255
+    },
+    "genuine_max_confidence_mean": 0.12661964417630933,
+    "videos": 38570,
+    "ground_truth_intervals": 19286
+  },
+  "prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 4.694913744225928,
+      "0.75": 1.247161082323538,
+      "0.95": 0.023513338638626095
+    }
+  },
+  "individual_routes": {
+    "private": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 4.572493966994284,
+        "0.75": 1.257944338647261,
+        "0.95": 0.023710645767534993
+      },
+      "ar_pct": {
+        "10": 2.548480763247952,
+        "20": 2.548480763247952,
+        "50": 2.548480763247952,
+        "100": 2.548480763247952
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 4.6251166649382975,
+        "0.75": 2.291817898994089,
+        "0.95": 0.3111065021258944
+      },
+      "genuine_max_confidence_mean": 0.00046546929741255204,
+      "videos": 38570,
+      "ground_truth_intervals": 19286
+    },
+    "shared_audio": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 0.22108602703956515,
+        "0.75": 0.012829432329275888,
+        "0.95": 7.173490512820194e-05
+      },
+      "ar_pct": {
+        "10": 3.779425489992741,
+        "20": 3.8919423415949392,
+        "50": 3.8919423415949392,
+        "100": 3.8919423415949392
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 10.0176293684538,
+        "0.75": 2.5925541843824536,
+        "0.95": 0.16592346780047704
+      },
+      "genuine_max_confidence_mean": 0.6069508283657568,
+      "videos": 38570,
+      "ground_truth_intervals": 19286
+    },
+    "shared_video": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 0.0004239468055914188,
+        "0.75": 9.410291121729621e-06,
+        "0.95": 1.4879640625491168e-07
+      },
+      "ar_pct": {
+        "10": 0.09799854816965675,
+        "20": 0.09799854816965675,
+        "50": 0.09799854816965675,
+        "100": 0.09799854816965675
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 0.3474022607072488,
+        "0.75": 0.04148086695011926,
+        "0.95": 0.005185108368764907
+      },
+      "genuine_max_confidence_mean": 0.38970812206764877,
+      "videos": 38570,
+      "ground_truth_intervals": 19286
+    }
+  },
+  "source": "audio_source",
+  "target": "V",
+  "signature": {
+    "source": "audio_source",
+    "specification": "deb34f5984101430a4edefab42c83f1d7c82275967c4c61d10583369ef2978f0",
+    "decode": {
+      "frame_threshold": 0.5,
+      "min_seconds": 0.04,
+      "nms_iou": 0.3,
+      "budget": 100,
+      "shared_weight": 0.5,
+      "refine": "centroid",
+      "centroid_seconds": 0.03,
+      "centroid_power": 2.0,
+      "edge_seconds": 0.1,
+      "extra_thresholds": [
+        [
+          0.3,
+          0.02,
+          6
+        ],
+        [
+          0.7,
+          0.02,
+          3
+        ]
+      ],
+      "split_runs": true,
+      "shift_candidates": true
+    },
+    "checkpoints": {
+      "experts": "34d27570f7ef294534456a88120d475c17f3b9a76826c5b2e3139db56217daa8",
+      "boundary": "83ace4c3f28eeb0dc04f94b0958457cb39d0259f0c9ace9398cc3d735606867d",
+      "transport": "f418476c67aeca0d74e5cbb31c6564a30fecfbf02f0aeed5b39db90df5adde31",
+      "genuine": "e3b3255b8f075376ee3c71c3c1b1d26d966baaea3760549d642627dfe084cdaf",
+      "pca": "cc1b7420234c6272c76371e73fd48548034ca3ecaa7356be4a7f32ac007dabf7",
+      "cca": "da72d493e75ebe8dc883c88849ed65c678f6e7012dd33e5d1df34cb1a9ce8590"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "canonical": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 16.21874503661934,
+      "0.75": 14.27556280140341,
+      "0.95": 11.732782410851762
+    },
+    "ar_pct": {
+      "10": 25.877210450852317,
+      "20": 25.877210450852317,
+      "50": 25.877210450852317,
+      "100": 25.877210450852317
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 28.612394455950295,
+      "0.75": 25.778636291221922,
+      "0.95": 21.45332165046997
+    },
+    "genuine_max_confidence_mean": 0.02419409354209048,
+    "videos": 71541,
+    "ground_truth_intervals": 50216
+  },
+  "prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 16.21874503661934,
+      "0.75": 14.27556280140341,
+      "0.95": 11.732782410851762
+    }
+  },
+  "individual_routes": {
+    "private": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "0.95": 0.0
+      },
+      "ar_pct": {
+        "10": 0.0,
+        "20": 0.0,
+        "50": 0.0,
+        "100": 0.0
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "0.95": 0.0
+      },
+      "genuine_max_confidence_mean": 0.028072190251796136,
+      "videos": 71541,
+      "ground_truth_intervals": 50216
+    },
+    "shared_audio": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 19.88636941308024,
+        "0.75": 17.54976998959541,
+        "0.95": 14.661288920025758
+      },
+      "ar_pct": {
+        "10": 25.877210450852317,
+        "20": 25.877210450852317,
+        "50": 25.877210450852317,
+        "100": 25.877210450852317
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 28.612394455950295,
+        "0.75": 25.778636291221922,
+        "0.95": 21.45332165046997
+      },
+      "genuine_max_confidence_mean": 0.06898523177702563,
+      "videos": 71541,
+      "ground_truth_intervals": 50216
+    },
+    "shared_video": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 19.88636941308024,
+        "0.75": 17.54976998959541,
+        "0.95": 14.661288920025758
+      },
+      "ar_pct": {
+        "10": 25.877210450852317,
+        "20": 25.877210450852317,
+        "50": 25.877210450852317,
+        "100": 25.877210450852317
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 28.612394455950295,
+        "0.75": 25.778636291221922,
+        "0.95": 21.45332165046997
+      },
+      "genuine_max_confidence_mean": 0.06898523177702563,
+      "videos": 71541,
+      "ground_truth_intervals": 50216
+    }
+  },
+  "source": "visual_source",
+  "target": "A",
+  "signature": {
+    "source": "visual_source",
+    "specification": "b0bfaec547b5be67796b0aa7c9dd0daba91b0953c21ad9beffadd80d202f60e7",
+    "decode": {
+      "frame_threshold": 0.5,
+      "min_seconds": 0.04,
+      "nms_iou": 0.3,
+      "budget": 100,
+      "shared_weight": 0.5,
+      "refine": "centroid",
+      "centroid_seconds": 0.03,
+      "centroid_power": 2.0,
+      "edge_seconds": 0.1,
+      "extra_thresholds": [
+        [
+          0.3,
+          0.02,
+          6
+        ],
+        [
+          0.7,
+          0.02,
+          3
+        ]
+      ],
+      "split_runs": true,
+      "shift_candidates": true
+    },
+    "checkpoints": {
+      "experts": "bbe0c4c428cac6211b0ce21e2c4dc1806dc7e7fd65ff8be7f77996dff71b8ebd",
+      "boundary": "12a94a5b6259d757049869f8d18d50371345957ce5ff4c8331a8356b19cfec84",
+      "transport": "f9a1562cccee528abb88849239b6a95af06362a54fda9d7d88be55d04a0c697f",
+      "genuine": "a39f2247f80205239fe4f2df2a7d6a24833758089819595f4f8158f3d43c9490",
+      "pca": "912735d98211e176cd5e63201105c064fc8b274ef1cb5d393c93a2830ae89e49",
+      "cca": "534fc9812f4de591a7fb6fd805dc6c194c8cec962571a636e5bdaae7c9bec17c",
+      "crossmodal": "1d3a36d750648e94c027de31ef0457b1917f322624ecc0eeaec3860b384beb84"
+    }
+  }
+}

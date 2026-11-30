@@ -1,0 +1,140 @@
+{
+  "canonical": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 75.8018653060491,
+      "0.75": 71.59048184416433,
+      "0.95": 42.85420826103608
+    },
+    "ar_pct": {
+      "10": 73.03876455413791,
+      "20": 73.09558669734365,
+      "50": 73.09558669734365,
+      "100": 73.09558669734365
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 80.07041762532246,
+      "0.75": 75.70940528480791,
+      "0.95": 53.266401729066445
+    },
+    "genuine_max_confidence_mean": 0.02419409354209048,
+    "videos": 44366,
+    "ground_truth_intervals": 28686
+  },
+  "prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 75.8018653060491,
+      "0.75": 71.59048184416433,
+      "0.95": 42.85420826103608
+    }
+  },
+  "individual_routes": {
+    "private": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 74.52434484374905,
+        "0.75": 70.53151195593676,
+        "0.95": 42.650536202904696
+      },
+      "ar_pct": {
+        "10": 71.3546677821934,
+        "20": 71.39963745381023,
+        "50": 71.39963745381023,
+        "100": 71.39963745381023
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 77.6546050338144,
+        "0.75": 73.90364637802412,
+        "0.95": 52.956145855120965
+      },
+      "genuine_max_confidence_mean": 0.028072190251796136,
+      "videos": 44366,
+      "ground_truth_intervals": 28686
+    },
+    "shared_audio": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 1.417456401157522,
+        "0.75": 1.0321557144598053,
+        "0.95": 0.4248961964073485
+      },
+      "ar_pct": {
+        "10": 8.580840828278603,
+        "20": 8.587812870389737,
+        "50": 8.587812870389737,
+        "100": 8.587812870389737
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 12.134839294429339,
+        "0.75": 8.666248344139998,
+        "0.95": 3.7230704873457436
+      },
+      "genuine_max_confidence_mean": 0.06898523177702563,
+      "videos": 44366,
+      "ground_truth_intervals": 28686
+    },
+    "shared_video": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 1.417456401157522,
+        "0.75": 1.0321557144598053,
+        "0.95": 0.4248961964073485
+      },
+      "ar_pct": {
+        "10": 8.580840828278603,
+        "20": 8.587812870389737,
+        "50": 8.587812870389737,
+        "100": 8.587812870389737
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 12.134839294429339,
+        "0.75": 8.666248344139998,
+        "0.95": 3.7230704873457436
+      },
+      "genuine_max_confidence_mean": 0.06898523177702563,
+      "videos": 44366,
+      "ground_truth_intervals": 28686
+    }
+  },
+  "source": "visual_source",
+  "target": "V",
+  "signature": {
+    "source": "visual_source",
+    "specification": "b0bfaec547b5be67796b0aa7c9dd0daba91b0953c21ad9beffadd80d202f60e7",
+    "decode": {
+      "frame_threshold": 0.5,
+      "min_seconds": 0.04,
+      "nms_iou": 0.3,
+      "budget": 100,
+      "shared_weight": 0.5,
+      "refine": "centroid",
+      "centroid_seconds": 0.03,
+      "centroid_power": 2.0,
+      "edge_seconds": 0.1,
+      "extra_thresholds": [
+        [
+          0.3,
+          0.02,
+          6
+        ],
+        [
+          0.7,
+          0.02,
+          3
+        ]
+      ],
+      "split_runs": true,
+      "shift_candidates": true
+    },
+    "checkpoints": {
+      "experts": "bbe0c4c428cac6211b0ce21e2c4dc1806dc7e7fd65ff8be7f77996dff71b8ebd",
+      "boundary": "12a94a5b6259d757049869f8d18d50371345957ce5ff4c8331a8356b19cfec84",
+      "transport": "f9a1562cccee528abb88849239b6a95af06362a54fda9d7d88be55d04a0c697f",
+      "genuine": "a39f2247f80205239fe4f2df2a7d6a24833758089819595f4f8158f3d43c9490",
+      "pca": "912735d98211e176cd5e63201105c064fc8b274ef1cb5d393c93a2830ae89e49",
+      "cca": "534fc9812f4de591a7fb6fd805dc6c194c8cec962571a636e5bdaae7c9bec17c",
+      "crossmodal": "1d3a36d750648e94c027de31ef0457b1917f322624ecc0eeaec3860b384beb84"
+    }
+  }
+}

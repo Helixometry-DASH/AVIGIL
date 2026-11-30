@@ -128,6 +128,10 @@ def calibrate(config, source, runtime):
     rows = genuine_rows(selected_rows(config, source, 'train'), 'calibration')
     if len(rows) < 50:
         raise ValueError('At least 50 held-out genuine calibration clips are required')
+    missing = [r for r in rows if not cache_path(config['evidence_cache'], r).exists()]
+    if missing:
+        from .pipeline import cache_evidence
+        cache_evidence(config, missing, runtime)
     maxima = [[], [], []]
     for i, row in enumerate(rows):
         for m, proposals in enumerate(model.routes(row)):

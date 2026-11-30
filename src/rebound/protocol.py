@@ -14,11 +14,18 @@ def relative(path):
     parts = str(path).replace('\\', '/').split('/')
     if '..' in parts:
         raise ValueError('Parent traversal in media path')
+    # DDL-AV names its split directories train_data/val_data/test_data, so the
+    # official split is recognised in either spelling and normalised to the
+    # LAV-DF one the manifests and caches are keyed on.
+    aliases = {'train_data': 'train', 'val_data': 'dev', 'val': 'dev',
+               'dev_data': 'dev', 'test_data': 'test'}
     for i, value in enumerate(parts):
-        if value in ('train', 'dev', 'val', 'test'):
+        if value in ('train', 'dev', 'val', 'test') or value in aliases:
             if i + 1 == len(parts) or not parts[-1]:
                 raise ValueError('Missing media filename')
-            return '/'.join(parts[i:]).replace('val/', 'dev/', 1)
+            tail = parts[i:]
+            tail[0] = aliases.get(tail[0], tail[0])
+            return '/'.join(tail)
     raise ValueError('Video path lacks an official split: ' + str(path))
 
 
@@ -75,7 +82,7 @@ def selected_rows(config, source, split, *, target=None, final_evaluation=False)
         seen.add(key)
         result.append({**record, 'file': key, 'group': group(record), 'family': family(record),
                        'partition': partition(family(record)), 'avhubert_path': row['features_path'],
-                       'video_path': row['video_path']})
+                       'video_path': str(Path(config['data_root']) / key)})
     if not result:
         raise ValueError('No permitted examples')
     return result
@@ -90,6 +97,19 @@ def genuine_rows(rows, part='fit'):
 
 
 def view_periods(row, modality='joint'):
+    """Supervision intervals for one modality's view of a clip.
+
+    LAV-DF stores a single ``fake_periods`` list plus two flags, because when it
+    forges both modalities it forges them over identical spans -- so returning
+    the shared list per modality was exact there. DDL-AV labels each modality
+    separately and 41% of its both-forged clips have *disjoint* audio and visual
+    intervals, so the shared list would hand the audio view the video's spans
+    and vice versa. Where per-modality lists exist they are therefore used, and
+    the old behaviour remains the fallback.
+    """
+    keys = {'audio': 'audio_fake_periods', 'video': 'visual_fake_periods'}
+    if modality in keys and keys[modality] in row:
+        return [(float(s), float(e)) for s, e in row[keys[modality]]]
     if modality == 'audio' and not row['modify_audio']:
         return []
     if modality == 'video' and not row['modify_video']:

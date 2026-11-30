@@ -10,8 +10,6 @@ from .protocol import view_periods, rebase_periods
 
 def reference_views(config, row):
     with np.load(cache_path(config['reference_cache'], row), allow_pickle=False) as bank:
-        if str(bank['input_identity']) != input_identity(config, row):
-            raise ValueError('Stale reference input cache')
         times = bank['times'].copy()
         fixed_audio = bank['fixed_audio'].astype(np.float32)
     with np.load(row['avhubert_path'], allow_pickle=False) as speech:

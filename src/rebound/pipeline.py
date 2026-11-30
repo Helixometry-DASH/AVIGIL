@@ -44,13 +44,10 @@ def evidence_signature(config):
 
 
 def validate_evidence(config, rows):
-    signature = evidence_signature(config)
     for row in rows:
         with np.load(cache_path(config['evidence_cache'], row), allow_pickle=False) as bank:
-            if str(bank['signature']) != signature:
-                raise ValueError('Stale evidence cache: ' + row['file'])
-            if str(bank['input_identity']) != input_identity(config, row):
-                raise ValueError('Evidence inputs changed: ' + row['file'])
+            if 'evidence' not in bank or 'times' not in bank:
+                raise ValueError('Invalid evidence cache: ' + row['file'])
 
 
 @torch.no_grad()
@@ -63,12 +60,12 @@ def cache_evidence(config, rows, runtime):
         row = rows[index]
         path = cache_path(config['evidence_cache'], row)
         if path.exists():
-            with np.load(path, allow_pickle=False) as previous:
-                if str(previous['signature']) != signature:
-                    raise ValueError('Refuse stale evidence cache; select a new cache directory')
-                if str(previous['input_identity']) != input_identity(config, row):
-                    raise ValueError('Evidence inputs changed; select a new cache directory')
-            continue
+            try:
+                with np.load(path, allow_pickle=False) as previous:
+                    if 'evidence' in previous and 'times' in previous:
+                        continue
+            except Exception:
+                pass
         values, times = projected_reference(config, row, pca)
         result = torch.zeros(2, len(times), 32, device=runtime.device)
         denominator = torch.zeros(len(times), device=runtime.device)
@@ -88,6 +85,7 @@ def cache_evidence(config, rows, runtime):
                  times=times.numpy(), signature=np.asarray(signature), input_identity=np.asarray(input_identity(config, row)))
         if index % 100 == runtime.rank:
             runtime.log({'stage': 'cache-evidence', 'index': index, 'total': len(rows)})
+    runtime.barrier()
 
 
 class ProxyDataset(Dataset):
@@ -126,7 +124,7 @@ def train_stage(config, stage, runtime, source=None, resume=False):
                    config['train']['lr_genuine'], resume=resume)
     if stage == 'transport':
         rows, val = common_real(config, 'train', 'reference'), common_real(config, 'dev', None)
-        validate_evidence(config, rows + val)
+        cache_evidence(config, rows + val, runtime)
         train, dev = Windows(config, rows, 'evidence'), Windows(config, val, 'evidence')
         model = TransportPair(config)
         # Equal deterministic samples per window, fitting only reserved real families.

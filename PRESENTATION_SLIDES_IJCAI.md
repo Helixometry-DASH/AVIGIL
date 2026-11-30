@@ -9,7 +9,7 @@
 ### Project Context
 * **Baseline Foundation:** AVIGIL (developed by co-author Girish).
 * **Our Proposed Method:** **ReBound** (Continuous Sub-Frame Localization & Invariant Transfer).
-* **Target Conference:** **IJCAI** (re-targeted following server NAS downtime during CVPR deadline).
+* **Target Conference:** **IJCAI** (re-targeted following server NAS downtime during IJCAI deadline).
 * **Current Milestone:** Completed 52,924-clip full benchmark on LAV-DF across all 5 evaluation splits.
 
 ---

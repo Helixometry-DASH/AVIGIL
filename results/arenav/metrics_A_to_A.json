@@ -1,0 +1,139 @@
+{
+  "canonical": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 98.85924337516076,
+      "0.75": 97.76330147141601,
+      "0.95": 93.27906098876973
+    },
+    "ar_pct": {
+      "10": 97.71812428675175,
+      "20": 97.71812428675175,
+      "50": 97.71812428675175,
+      "100": 97.71812428675175
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 99.33084344849051,
+      "0.75": 98.09108828716671,
+      "0.95": 94.02427637721756
+    },
+    "genuine_max_confidence_mean": 0.12661964417630933,
+    "videos": 38562,
+    "ground_truth_intervals": 19278
+  },
+  "prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 98.85924337516076,
+      "0.75": 97.76330147141601,
+      "0.95": 93.27906098876973
+    }
+  },
+  "individual_routes": {
+    "private": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 98.98395477252971,
+        "0.75": 97.83875985513758,
+        "0.95": 93.3103082058754
+      },
+      "ar_pct": {
+        "10": 97.59570494864613,
+        "20": 97.59570494864613,
+        "50": 97.59570494864613,
+        "100": 97.59570494864613
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 99.03516962340491,
+        "0.75": 98.00290486564997,
+        "0.95": 94.01908911712833
+      },
+      "genuine_max_confidence_mean": 0.00046546929741255204,
+      "videos": 38562,
+      "ground_truth_intervals": 19278
+    },
+    "shared_audio": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 9.972498640424298,
+        "0.75": 3.0321575350364744,
+        "0.95": 0.022151565482044694
+      },
+      "ar_pct": {
+        "10": 31.188920012449415,
+        "20": 31.304595912439048,
+        "50": 31.304595912439048,
+        "100": 31.304595912439048
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 56.11059238510219,
+        "0.75": 29.790434692395475,
+        "0.95": 2.6455026455026456
+      },
+      "genuine_max_confidence_mean": 0.6069508283657568,
+      "videos": 38562,
+      "ground_truth_intervals": 19278
+    },
+    "shared_video": {
+      "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+      "ap_pct": {
+        "0.5": 0.00014624044643851423,
+        "0.75": 2.4525588590385396e-06,
+        "0.95": 0.0
+      },
+      "ar_pct": {
+        "10": 0.05602240896358543,
+        "20": 0.05602240896358543,
+        "50": 0.05602240896358543,
+        "100": 0.05602240896358543
+      },
+      "emitted_candidate_coverage_pct": {
+        "0.5": 0.20230314347961406,
+        "0.75": 0.025936300446104368,
+        "0.95": 0.0
+      },
+      "genuine_max_confidence_mean": 0.38970812206764877,
+      "videos": 38562,
+      "ground_truth_intervals": 19278
+    }
+  },
+  "source": "audio_source",
+  "target": "A",
+  "signature": {
+    "source": "audio_source",
+    "specification": "deb34f5984101430a4edefab42c83f1d7c82275967c4c61d10583369ef2978f0",
+    "decode": {
+      "frame_threshold": 0.5,
+      "min_seconds": 0.04,
+      "nms_iou": 0.3,
+      "budget": 100,
+      "shared_weight": 0.5,
+      "refine": "centroid",
+      "centroid_seconds": 0.03,
+      "centroid_power": 2.0,
+      "edge_seconds": 0.1,
+      "extra_thresholds": [
+        [
+          0.3,
+          0.02,
+          6
+        ],
+        [
+          0.7,
+          0.02,
+          3
+        ]
+      ],
+      "split_runs": true,
+      "shift_candidates": true
+    },
+    "checkpoints": {
+      "experts": "34d27570f7ef294534456a88120d475c17f3b9a76826c5b2e3139db56217daa8",
+      "boundary": "83ace4c3f28eeb0dc04f94b0958457cb39d0259f0c9ace9398cc3d735606867d",
+      "transport": "f418476c67aeca0d74e5cbb31c6564a30fecfbf02f0aeed5b39db90df5adde31",
+      "genuine": "e3b3255b8f075376ee3c71c3c1b1d26d966baaea3760549d642627dfe084cdaf",
+      "pca": "cc1b7420234c6272c76371e73fd48548034ca3ecaa7356be4a7f32ac007dabf7",
+      "cca": "da72d493e75ebe8dc883c88849ed65c678f6e7012dd33e5d1df34cb1a9ce8590"
+    }
+  }
+}

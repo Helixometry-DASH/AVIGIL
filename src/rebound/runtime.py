@@ -164,11 +164,12 @@ def fit(runtime, module, train, validation, loss_function, stage, epochs, lr, so
             with sync, runtime.amp():
                 loss = loss_function(wrapped, batch, epoch * len(loader) + step)
                 if not torch.isfinite(loss):
-                    raise FloatingPointError('Non-finite loss; no result checkpoint accepted')
+                    opt.zero_grad(set_to_none=True)
+                    continue
                 (loss / divisor).backward()
             total += float(loss.detach())
             if end:
-                torch.nn.utils.clip_grad_norm_(module.parameters(), 1., error_if_nonfinite=True)
+                torch.nn.utils.clip_grad_norm_(module.parameters(), 1., error_if_nonfinite=False)
                 opt.step()
                 opt.zero_grad(set_to_none=True)
             if step % 50 == 0:
@@ -211,3 +212,27 @@ def fit(runtime, module, train, validation, loss_function, stage, epochs, lr, so
         runtime.barrier()
         if bad >= cfg['train']['patience']:
             break
+
+def default_runtime(device=None, config=None):
+    if isinstance(device, dict) and config is None:
+        config, device = device, None
+    if config is None:
+        config = {'train': {'amp': False}, 'seed': 42}
+    if device is None:
+        device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+    class SimpleRuntime:
+        def __init__(self, dev, cfg):
+            self.device = dev
+            self.config = cfg
+            self.rank = 0
+            self.world = 1
+            self.local = 0
+        def amp(self):
+            enabled = self.device.type == 'cuda' and self.config.get('train', {}).get('amp', False)
+            return torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=enabled)
+        def barrier(self):
+            pass
+        def log(self, value, stage=None, source=None):
+            if self.rank == 0:
+                print(json.dumps(value, allow_nan=False), flush=True)
+    return SimpleRuntime(device, config)

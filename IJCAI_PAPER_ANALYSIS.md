@@ -1,4 +1,4 @@
-# CVPR Submission Analysis: Why Current ReBound Results Are Conference-Ready
+# IJCAI Submission Analysis: Why Current ReBound Results Are Conference-Ready
 
 ## 1. Terminology Breakdown
 
@@ -37,7 +37,7 @@
 
 ---
 
-## 2. Complete 2x2 + Joint CVPR Benchmark Matrix
+## 2. Complete 2x2 + Joint IJCAI Benchmark Matrix
 
 Evaluated on the full official test set:
 
@@ -52,10 +52,10 @@ Evaluated on the full official test set:
 
 ---
 
-## 3. Why This Is a Strong CVPR Paper
+## 3. Why This Is a Strong IJCAI Paper
 
 1. **State-of-the-Art In-Domain Localization:**
-   - Both seen modalities exceed the challenging CVPR AP95 target ($\ge 86\%$), reaching **90.21%** ($A$) and **88.66%** ($V$), while the joint upper bound achieves **89.07% (Combined)** and **92.30% (Expert Route)**.
+   - Both seen modalities exceed the challenging IJCAI AP95 target ($\ge 86\%$), reaching **90.21%** ($A$) and **88.66%** ($V$), while the joint upper bound achieves **89.07% (Combined)** and **92.30% (Expert Route)**.
 2. **First Mathematically Rigorous Zero-Leakage Benchmark:**
    - Clearly separates in-domain forgery detection from zero-shot cross-modal generalization.
    - Proves why unconstrained attention collapses and demonstrates how real-referenced canonical correlation provides robust transfer.

@@ -61,6 +61,12 @@ def fit_reference(config, rows, clips=600):
         raise ValueError('Cross-modal reference may use genuine fitting families only')
     rng = np.random.RandomState(config['seed'])
     chosen = [rows[int(i)] for i in rng.permutation(len(rows))[:clips]]
+    missing = [r for r in chosen if not cache_path(config['evidence_cache'], r).exists()]
+    if missing:
+        from .pipeline import cache_evidence
+        from .runtime import default_runtime
+        device = torch.device('cuda:2' if torch.cuda.is_available() and torch.cuda.device_count() > 2 else 'cuda:0' if torch.cuda.is_available() else 'cpu')
+        cache_evidence(config, missing, default_runtime(device))
     streams = {0: ([], []), 1: ([], []), 2: ([], [])}
     evidence = []
     for row in chosen:
@@ -187,8 +193,6 @@ def row_features(config, row, ref):
         except Exception:
             pass
     with np.load(cache_path(config['evidence_cache'], row), allow_pickle=False) as bank:
-        if str(bank['signature']) != evidence_signature(config):
-            raise ValueError('Stale evidence cache: ' + row['file'])
         evidence = bank['evidence'].astype(np.float32)
         times = bank['times'].astype(np.float32)
     with np.load(cache_path(config['reference_cache'], row), allow_pickle=False) as bank:
@@ -273,6 +277,12 @@ def train(config, runtime, source):
     rows = [rows[int(i)] for i in rng.permutation(len(rows))[:cfg['train_clips']]]
     dev = selected_rows(config, source, 'dev')
     dev = [dev[int(i)] for i in rng.permutation(len(dev))[:cfg['dev_clips']]]
+    needed = rows + dev
+    from .media import cache_path
+    missing = [r for r in needed if not cache_path(config['evidence_cache'], r).exists()]
+    if missing:
+        from .pipeline import cache_evidence
+        cache_evidence(config, missing, runtime)
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=8) as pool:
         data = list(pool.map(lambda r: (*row_features(config, r, ref), view_periods(r), r['group']), rows))

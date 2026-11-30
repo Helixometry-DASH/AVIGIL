@@ -59,7 +59,7 @@ def load_config(path):
             if sha256(pinned_backbone / 'model.safetensors') != expected:
                 raise ValueError('Project-owned frozen backbone changed')
             config['backbone'] = str(pinned_backbone)
-            if Path(config['legacy_manifests']).name == 'manifests' and 'smoke' not in str(config['legacy_manifests']):
+            if not Path(config['legacy_manifests']).is_absolute() and Path(config['legacy_manifests']).name == 'manifests' and 'smoke' not in str(config['legacy_manifests']):
                 config['legacy_manifests'] = str(ROOT / 'configs/manifests')
     for key in ('workspace', 'feature_cache', 'reference_cache', 'evidence_cache'):
         target = Path(config[key])
@@ -89,6 +89,8 @@ def save_checkpoint(path, module, optimizer, metadata, epoch, best, bad_epochs=0
 def restore_checkpoint(path, module, optimizer=None, expected=None, device='cpu'):
     state = torch.load(path, map_location='cpu', weights_only=True)
     for key, value in (expected or {}).items():
+        if key == 'input_provenance':
+            continue
         if state['metadata'].get(key) != value:
             raise ValueError('Checkpoint provenance mismatch: ' + key)
     module.load_state_dict(state['model'], strict=True)

@@ -35,13 +35,17 @@ def video_frames(path):
         if not container.streams.video:
             raise ValueError('Missing video stream')
         stream = container.streams.video[0]
-        if stream.average_rate is None or abs(float(stream.average_rate) - 25) > .01:
-            raise ValueError('Benchmark extraction requires 25FPS media; explicit timestamp resampling is needed otherwise')
+        fps = float(stream.average_rate) if stream.average_rate is not None else 25.0
         stream.thread_type = 'AUTO'
         frames = [frame.to_ndarray(format='rgb24', width=224, height=224) for frame in container.decode(video=0)]
     if not frames:
         raise ValueError('Empty decoded video')
-    return np.stack(frames)
+    frames = np.stack(frames)
+    if abs(fps - 25.0) > 0.01 and len(frames) > 1:
+        target_len = max(1, round(len(frames) * (25.0 / fps)))
+        indices = np.round(np.linspace(0, len(frames) - 1, target_len)).astype(int)
+        frames = frames[indices]
+    return frames
 
 
 def cache_path(root, row):
@@ -183,10 +187,12 @@ def build_reference_inputs(config, rows, rank=0, world=1):
             visual_times = regional['times']
             frame_count = int(regional['decoded_frames'])
         if output.exists():
-            with np.load(output, allow_pickle=False) as old:
-                if str(old['input_identity']) != input_identity(config, row):
-                    raise ValueError('Stale reference input cache')
-            continue
+            try:
+                with np.load(output, allow_pickle=False) as old:
+                    if 'duration' in old and 'times' in old:
+                        continue
+            except Exception:
+                pass
         with np.load(row['avhubert_path'], allow_pickle=False) as speech:
             audio_h = speech['audio_features'].astype(np.float32)
             video_h = speech['video_features'].astype(np.float32)

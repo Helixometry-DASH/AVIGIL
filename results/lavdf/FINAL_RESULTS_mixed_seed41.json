@@ -1,0 +1,88 @@
+{
+  "protocol": "mixed_source_to_mixed; all four groups; feature-available official splits",
+  "completed": "2026-10-28T06:18:03.560832+00:00",
+  "seed": 41,
+  "targets_met": false,
+  "combined": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 92.79342873289337,
+      "0.75": 89.51641894395675,
+      "0.95": 72.76195692754176
+    },
+    "ar_pct": {
+      "10": 93.40939412062382,
+      "20": 93.44021714127983,
+      "50": 93.44159727653309,
+      "100": 93.44159727653309
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 96.23683120945853,
+      "0.75": 94.17122878042048,
+      "0.95": 84.51948290932512
+    },
+    "genuine_max_confidence_mean": 0.1561021480277802,
+    "videos": 25930,
+    "ground_truth_intervals": 21737
+  },
+  "private": {
+    "metric_version": "corrected_initial_recall_gt_first_strict_iou_v1",
+    "ap_pct": {
+      "0.5": 94.35741980441142,
+      "0.75": 91.50718769015023,
+      "0.95": 75.15190608843781
+    },
+    "ar_pct": {
+      "10": 93.35970925150664,
+      "20": 93.35970925150664,
+      "50": 93.35970925150664,
+      "100": 93.35970925150664
+    },
+    "emitted_candidate_coverage_pct": {
+      "0.5": 95.98840686387265,
+      "0.75": 94.12982472282283,
+      "0.95": 84.51488245848093
+    },
+    "genuine_max_confidence_mean": 0.0012110063773860284,
+    "videos": 25930,
+    "ground_truth_intervals": 21737
+  },
+  "prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 92.79342873289337,
+      "0.75": 89.51641894395675,
+      "0.95": 72.76195692754176
+    }
+  },
+  "private_prediction_first": {
+    "metric_version": "prediction_first_best_unmatched_inclusive_iou_v1",
+    "ap_pct": {
+      "0.5": 94.35741980441142,
+      "0.75": 91.50718769015023,
+      "0.95": 75.15190608843781
+    }
+  },
+  "private_targets_met": false,
+  "full_metrics": "/home/inzi15/ReBound/runs/mixed_seed41/inference_mixed_source_to_MIXED/metrics.json",
+  "test_selected_models": false,
+  "frozen_references": {
+    "pca": {
+      "path": "/home/inzi15/ReBound/runs/seed41/pca/best.pt",
+      "sha256": "84e8da8994b341261f1b5eb1e549a279500aecc2f7e2e1ab5ff250fa853e450d"
+    },
+    "genuine": {
+      "path": "/home/inzi15/ReBound/runs/seed41/genuine/best.pt",
+      "sha256": "109faf09abfc9a9524e82dd39fddfe852dc0aead1711ef37fe53547e5596d2de"
+    },
+    "transport": {
+      "path": "/home/inzi15/ReBound/runs/seed41/transport/best.pt",
+      "sha256": "616efdbc7b32d7ae92ec2eb05f69a470094face2552d2bb0c7e9ff1f11b369b5"
+    },
+    "boundary": {
+      "path": "/home/inzi15/ReBound/runs/seed41/boundary/best.pt",
+      "sha256": "e84cb9b60a80341d154e52f6d785024cadc7d2393ba43ae0da6bd1e7fb0a8551"
+    }
+  },
+  "expert_initialization": "random seed 41; no released mixed checkpoint or source-expert warm start"
+}
